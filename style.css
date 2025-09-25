@@ -1,0 +1,259 @@
+body {
+    background: #2a006d;
+    color: #fff;
+    font-family: sans-serif;
+    animation: fadeIn 1s ease-in;
+}
+
+#main-title {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: bold;
+    margin-top: 40px;
+    margin-bottom: 30px;
+    color: #fff;
+    letter-spacing: 0.1em;
+    text-shadow: 0 2px 8px #1976d2, 0 0 20px #fff;
+}
+
+#shiritori-box {
+    background: #ffffff;
+    color: #222;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    margin: 80px auto 40px auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    animation: popUp 0.6s ease;
+}
+
+#history {
+    min-height: 60px;
+    margin-bottom: 10px;
+}
+
+#history span {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 5px 2px;
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    border-radius: 5px;
+    font-weight: bold;
+    animation: fadeInUp 0.4s ease;
+}
+
+#input-area {
+    display: flex;
+    gap: 5px;
+}
+
+#poke-input {
+    flex: 1;
+    padding: 5px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#send-btn {
+    padding: 5px 10px;
+    font-size: 16px;
+    background-color: #0d47a1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+#send-btn:hover {
+    transform: scale(1.05);
+    background-color: #1565c0;
+}
+
+#message {
+    margin-top: 10px;
+    color: #d32f2f;
+    font-weight: bold;
+    animation: flash 0.3s ease;
+}
+
+#win-effect {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.confetti {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: confetti-fall 2s linear forwards;
+}
+
+#win-text {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 0 20px #fff, 0 0 40px #ff4081, 0 0 60px #40c4ff;
+    opacity: 0;
+    animation: win-pop 1.2s cubic-bezier(.68, -0.55, .27, 1.55) forwards;
+    z-index: 10000;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ad-area {
+    position: fixed;
+    top: 0;
+    width: 200px;
+    height: 100vh;
+    background: linear-gradient(135deg, #fffde7 60%, #ffe082 100%);
+    color: #bfa000;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.1em;
+    box-shadow: 0 0 8px #ffe08288;
+    z-index: 100;
+    opacity: 0.95;
+    user-select: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+#ad-left {
+    left: 0;
+    color: #ff0000;
+}
+
+#ad-right {
+    right: 0;
+    color: #ff0000;
+}
+
+.ad-link {
+    margin-top: 0;
+    margin-bottom: 0;
+    text-align: center;
+    width: 100%;
+    word-break: break-all;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ad-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 18px;
+    background: #ffe082;
+    color: #bfa000;
+    font-weight: bold;
+    border-radius: 24px;
+    border: 2px solid #bfa000;
+    text-decoration: none;
+    font-size: 1.1em;
+    box-shadow: 0 2px 8px #ffe08288;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.ad-btn:hover {
+    background: #fffde7;
+    color: #ff9800;
+    transform: scale(1.08);
+}
+
+
+/* --- アニメーション定義 --- */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popUp {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes flash {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-40px) scale(1.2) rotate(0deg);
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) scale(1) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes win-pop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7) rotate(-10deg);
+        filter: blur(8px);
+    }
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1) rotate(8deg);
+        filter: blur(0);
+    }
+    80% {
+        transform: translate(-50%, -50%) scale(0.95) rotate(-4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+}
